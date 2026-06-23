@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
+import { useEffect } from "react";
 
 type Project = {
   id: string;
   title: string;
   image: string;
+  category: string;
 };
 
 const PROJECTS: Project[] = [
@@ -14,76 +18,50 @@ const PROJECTS: Project[] = [
     id: "1",
     title: "Rooftop Solar Installation",
     image: "/rooftop.jpg",
+    category: "solar",
   },
   {
     id: "2",
     title: "Substation Power Upgrade",
     image: "/work8.jpeg",
+    category: "power",
   },
   {
     id: "3",
     title: "Advanced Solar Inverter and Battery",
     image: "/work3.jpeg",
+    category: "solar",
   },
   {
     id: "4",
     title: "Industrial Solar Energy Storage System",
     image: "/work4.jpeg",
+    category: "solar",
   },
   {
     id: "5",
     title: "Smart Solar Surveillance System",
     image: "/work5.jpeg",
+    category: "solar",
   },
 ];
 
 export function OurWork() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  // Figures out which card sits closest to the center of the visible track
-  // and marks it as active, so it can be scaled up and brought to front.
-  const updateActiveIndex = () => {
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const cards = Array.from(
-      container.querySelectorAll<HTMLElement>("[data-card]")
-    );
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
-
-    let closestIndex = 0;
-    let closestDistance = Infinity;
-
-    cards.forEach((card, index) => {
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const distance = Math.abs(cardCenter - containerCenter);
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    setActiveIndex(closestIndex);
-  };
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    dragFree: true,
+    containScroll: "trimSnaps",
+    slidesToScroll: 1,
+    duration: 35,
+    skipSnaps: true,
+  });
 
   useEffect(() => {
-    updateActiveIndex();
-    // Recalculate on resize too, since card widths/center shift on breakpoints
-    window.addEventListener("resize", updateActiveIndex);
-    return () => window.removeEventListener("resize", updateActiveIndex);
-  }, []);
-
-  const scrollByCard = (direction: "left" | "right") => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const card = container.querySelector<HTMLElement>("[data-card]");
-    const cardWidth = card ? card.offsetWidth + 24 : 400; // + gap
-    container.scrollBy({
-      left: direction === "left" ? -cardWidth : cardWidth,
-      behavior: "smooth",
-    });
-  };
+    if (emblaApi) {
+      emblaApi.reInit();
+    }
+  }, [emblaApi]);
 
   return (
     <section className="bg-white py-20 md:py-28">
@@ -97,26 +75,13 @@ export function OurWork() {
       </div>
 
       <div className="relative mt-14">
-        {/* Carousel track */}
-        <div
-          ref={scrollRef}
-          onScroll={updateActiveIndex}
-          className="flex gap-6 overflow-x-auto scroll-smooth px-6 py-6 [scrollbar-width:none] md:px-[10%] [&::-webkit-scrollbar]:hidden"
-          style={{ scrollSnapType: "x mandatory" }}
-        >
-          {PROJECTS.map((project, index) => {
-            const isActive = index === activeIndex;
-
-            return (
-              <article
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex gap-6 px-6 md:px-12">
+            {PROJECTS.map((project) => (
+              <Link
                 key={project.id}
-                data-card
-                className={`relative h-[280px] w-[85%] flex-shrink-0 overflow-hidden rounded-sm transition-all duration-300 ease-out sm:w-[420px] ${
-                  isActive
-                    ? "z-10 scale-105 opacity-100 shadow-xl"
-                    : "z-0 scale-90 opacity-60"
-                }`}
-                style={{ scrollSnapAlign: "start" }}
+                href={`/projects/${project.category}`}   // ← Simple clean link
+                className="group relative h-[320px] w-[380px] flex-shrink-0 overflow-hidden rounded-sm shadow-md"
               >
                 <Image
                   src={project.image}
@@ -124,55 +89,36 @@ export function OurWork() {
                   fill
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-                <div className="absolute inset-x-0 bottom-0 px-6 py-5 text-center">
-                  <h3 className="text-xl font-semibold text-white md:text-2xl">
+                <div className="absolute inset-x-0 bottom-0 px-6 pb-6">
+                  <h3 className="text-2xl font-semibold text-white leading-tight">
                     {project.title}
                   </h3>
                 </div>
-              </article>
-            );
-          })}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        {/* Arrow controls */}
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <button
-            onClick={() => scrollByCard("left")}
-            aria-label="Previous project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-900 hover:text-white"
-          >
-            <ArrowIcon direction="left" />
-          </button>
-          <button
-            onClick={() => scrollByCard("right")}
-            aria-label="Next project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition-colors hover:bg-neutral-900 hover:text-white"
-          >
-            <ArrowIcon direction="right" />
-          </button>
-        </div>
+        {/* Left Arrow */}
+        <button
+          onClick={() => emblaApi?.scrollPrev()}
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-30 h-14 w-14 flex items-center justify-center rounded-full bg-white/95 border border-neutral-200 text-neutral-700 hover:bg-white hover:text-black shadow-xl transition-all hover:scale-105"
+          aria-label="Previous"
+        >
+          <ChevronLeft size={30} strokeWidth={2.75} />
+        </button>
+
+        {/* Right Arrow */}
+        <button
+          onClick={() => emblaApi?.scrollNext()}
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-30 h-14 w-14 flex items-center justify-center rounded-full bg-white/95 border border-neutral-200 text-neutral-700 hover:bg-white hover:text-black shadow-xl transition-all hover:scale-105"
+          aria-label="Next"
+        >
+          <ChevronRight size={30} strokeWidth={2.75} />
+        </button>
       </div>
     </section>
-  );
-}
-
-function ArrowIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={direction === "left" ? "rotate-180" : ""}
-    >
-      <line x1="5" y1="12" x2="19" y2="12" />
-      <polyline points="12 5 19 12 12 19" />
-    </svg>
   );
 }

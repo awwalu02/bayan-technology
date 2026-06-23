@@ -25,7 +25,7 @@ const SERVICES: Service[] = [
     title: "Power Solutions",
     description:
       "Reliable power supply, backup systems, and distribution engineering tailored to keep your operations running without interruption.",
-    href: "/services/power-solutions",
+    href: "/contact",
   },
   {
     id: "solar",
@@ -33,7 +33,7 @@ const SERVICES: Service[] = [
     title: "Solar System Solutions",
     description:
       "End-to-end solar design, installation, and maintenance for homes, businesses, and large-scale facilities seeking sustainable energy.",
-    href: "/services/solar-systems",
+    href: "/contact",
   },
   {
     id: "security",
@@ -41,7 +41,7 @@ const SERVICES: Service[] = [
     title: "Security System Solutions",
     description:
       "CCTV, access control, and integrated surveillance systems engineered to protect people, property, and assets around the clock.",
-    href: "/services/security-systems",
+    href: "/contact",
   },
   {
     id: "it",
@@ -49,7 +49,7 @@ const SERVICES: Service[] = [
     title: "IT Solutions",
     description:
       "Network infrastructure, system integration, and IT support designed to keep your organization connected, secure, and efficient.",
-    href: "/services/it-solutions",
+    href: "/contact",
   },
   {
     id: "elevator",
@@ -57,7 +57,7 @@ const SERVICES: Service[] = [
     title: "Escalator & Elevator Solutions",
     description:
       "Installation, maintenance, and modernization of vertical transport systems built for safety, reliability, and long-term performance.",
-    href: "/services/elevator-escalator",
+    href: "/contact",
   },
   {
     id: "consultation",
@@ -65,7 +65,7 @@ const SERVICES: Service[] = [
     title: "Consultation Services",
     description:
       "Expert engineering and technical consultation to guide your project from concept through execution with confidence.",
-    href: "/services/consultation",
+    href: "/contact",
   },
 ];
 
