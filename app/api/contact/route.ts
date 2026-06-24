@@ -1,23 +1,23 @@
 import { Resend } from 'resend';
 import { NextRequest, NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { name, company, phone, email, subject, message } = body;
 
-    console.log("📧 Contact form received:", { name, email, subject }); // Debug log
+    console.log("Contact form received:", { name, email, subject });
 
     if (!name || !email || !message) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
     if (!process.env.RESEND_API_KEY) {
-      console.error("❌ RESEND_API_KEY is missing!");
+      console.error("RESEND_API_KEY is missing!");
       return NextResponse.json({ error: "Server configuration error" }, { status: 500 });
     }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
     const { data, error } = await resend.emails.send({
       from: "Bayan Technologies <onboarding@resend.dev>",
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    console.log("✅ Email sent successfully via Resend:", data);
+    console.log("Email sent successfully via Resend:", data);
     return NextResponse.json({ success: true });
 
   } catch (err: any) {
