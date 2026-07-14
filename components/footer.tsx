@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
-import { SiWhatsapp } from "@icons-pack/react-simple-icons";
+import { Phone, Mail, MapPin, } from "lucide-react";
+import { SiFacebook, SiWhatsapp, SiX } from "@icons-pack/react-simple-icons";
 import Image from "next/image";
-
-const FOOTER_LINKS = [
+const QUICK_LINKS = [
   { label: "What We Do", href: "/services" },
   { label: "Projects", href: "/projects" },
   { label: "About Us", href: "/about" },
@@ -16,7 +15,7 @@ const FOOTER_LINKS = [
 const CONTACT_DETAILS = [
   {
     icon: Phone,
-    label: "+234 806 016 9504, +234 807 670 0602",
+    label: "+234 806 016 9504",
     href: "",
   },
   {
@@ -31,10 +30,14 @@ const CONTACT_DETAILS = [
   },
   {
     icon: MapPin,
-    label:
-      "Suite 331/332 3rd Floor, The King Plaza, Opp. NAF Conference Center, Kado District, Abuja",
+    label: "Suite 331/332, The King Plaza, Kado District, Abuja",
     href: "https://www.google.com/maps?q=The+King+Plaza,+Kado+District,+Abuja",
   },
+];
+
+const SOCIAL_LINKS = [
+  { icon: SiFacebook, href: "#", label: "Facebook" },
+  { icon: SiX, href: "#", label: "X" },
 ];
 
 export function Footer() {
@@ -54,47 +57,107 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-white pt-16">
-      {/* Contact details row */}
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-10 sm:gap-y-5">
-        {CONTACT_DETAILS.map(({ icon: Icon, label, href }) => (
-          <Link
-            key={label}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            className="flex max-w-xs items-center gap-3 text-sm text-neutral-700 transition-colors hover:text-neutral-900"
-          >
-            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-neutral-300">
-              <Icon size={15} />
-            </span>
-            {label}
-          </Link>
-        ))}
-      </div>
+    <footer className="bg-[#0B0F1A] pt-16 text-neutral-300">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div>
+            <div className="mb-4 flex items-center gap-2">
+              <Image src="/logo.png" width={40} height={40} alt="" />
+              <span className="text-lg font-semibold text-white">
+                Bayan Technologies
+              </span>
+            </div>
+            <p className="mb-5 text-sm leading-relaxed text-neutral-400">
+              Delivering reliable technology solutions that help businesses
+              build, grow, and operate with confidence.
+            </p>
+            <div className="flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <Icon size={15} />
+                </Link>
+              ))}
+            </div>
+          </div>
 
+          {/* Quick links */}
+          <div>
+            <h3 className="mb-4 text-sm font-semibold text-white">
+              Quick Links
+            </h3>
+            <ul className="space-y-3">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-neutral-400 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      {/* Nav links + logo */}
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-6 border-t border-neutral-200 px-6 py-8 md:flex-row md:items-center md:justify-between">
-        <nav className="flex flex-wrap gap-x-6 gap-y-2">
-          {FOOTER_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-xs font-medium uppercase tracking-wide text-neutral-600 transition-colors hover:text-neutral-900"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+          {/* Contact */}
+          <div>
+            <h3 className="mb-4 text-sm font-semibold text-white">Contact</h3>
+            <ul className="space-y-3">
+              {CONTACT_DETAILS.map(({ icon: Icon, label, href }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    className="flex items-start gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
+                  >
+                    <Icon size={15} className="mt-0.5 flex-shrink-0" />
+                    <span>{label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <Image src={"/logo.png"} width={150} height={150} alt="" />
+          {/* Get in touch */}
+          <div>
+            <h3 className="mb-2 text-sm font-semibold text-white">
+              Get In Touch
+            </h3>
+            <p className="mb-4 text-sm text-neutral-400">
+              Send us a quick message and we&apos;ll get back to you.
+            </p>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <input
+                type="text"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Your message"
+                className="w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-red-500"
+              />
+              <button
+                type="submit"
+                className="w-full rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
+              >
+                {sent ? "Sent!" : "Send Message"}
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
 
-      <div className="border-t border-neutral-100 py-5 text-center text-[11px] text-neutral-400">
-        © {new Date().getFullYear()} Bayan Technologies Ltd. All rights
-        reserved.
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-neutral-500 sm:flex-row">
+          <p>© {new Date().getFullYear()} Bayan Technologies Ltd. All rights reserved.</p>
+          <div className="flex gap-6">
+            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
