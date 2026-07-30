@@ -58,7 +58,7 @@ export function ServiceSpotlight() {
   return (
     <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-6 text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
           Our Work In Action
         </p>
         <h2 className="text-3xl font-bold text-neutral-900 sm:text-4xl">

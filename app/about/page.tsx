@@ -34,7 +34,7 @@ export default function About() {
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
               About Bayan Technologies Ltd.
             </p>
             <h2 className="text-3xl font-bold leading-tight text-neutral-900 sm:text-4xl">

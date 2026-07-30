@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 
 export function HeaderLight() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -31,15 +33,24 @@ export function HeaderLight() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-10 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-900 hover:underline decoration-red-700 decoration-3 underline-offset-4"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`text-sm font-medium decoration-red-700 decoration-3 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline ${
+                  isActive ? "text-neutral-900 underline" : "text-neutral-700"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Contact button (desktop) */}
@@ -64,16 +75,25 @@ export function HeaderLight() {
       {/* Mobile nav drawer */}
       {menuOpen && (
         <div className="relative z-20 flex flex-col gap-4 border-b border-neutral-200 bg-white px-6 py-6 md:hidden">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-base font-medium text-neutral-700"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`text-base font-medium decoration-red-700 decoration-3 underline-offset-4 ${
+                  isActive ? "text-neutral-900 underline" : "text-neutral-700"
+                }`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link
             href="/contact"
             className="flex w-fit items-center gap-2 rounded-md border border-neutral-800 px-5 py-2.5 text-sm font-medium text-neutral-800"

@@ -92,7 +92,7 @@ export default function ServicesGrid() {
             className="flex flex-col rounded-sm border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
           >
             <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-full text-white">
-              <Icon className="text-blue-600" size={32} />
+              <Icon className="text-red-600" size={32} />
             </span>
 
             <h3 className="text-lg font-semibold text-neutral-900">

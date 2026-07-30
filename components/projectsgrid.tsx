@@ -81,7 +81,7 @@ export function ProjectsGrid() {
   return (
     <section className="bg-white py-10 md:py-10">
       <div className="mx-auto max-w-3xl px-6 text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-red-500">
           Engineering Projects
         </p>
         <h1 className="text-4xl font-bold text-neutral-900 sm:text-5xl">
